@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+#
+# git pushf [remote] — force-push the current branch.
+#
+# Both flags, and never `--force-with-lease=<branch>:<sha>`. The lease alone is checked against the
+# remote-TRACKING ref, so any background fetch makes it trivially true; `--force-if-includes` is the half
+# that catches that. Pinning an explicit sha turns --force-if-includes into a documented no-op — that
+# version overwrote a colleague's commit and exited 0 (git 2.55, scratch repo).
+
+set -euo pipefail
+
+branch="$(git symbolic-ref --quiet --short HEAD || true)"
+[ -n "$branch" ] || { echo "git pushf: HEAD is detached." >&2; exit 1; }
+
+exec git push --force-with-lease --force-if-includes "${1:-origin}" "$branch"

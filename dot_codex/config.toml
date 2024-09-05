@@ -1,0 +1,23 @@
+# Settings merged into ~/.codex/config.toml. Codex keeps its own entries there (trusted
+# projects, hook approvals, notices), so the file is merged, never linked.
+# Update from the live file with `just codex-pull`.
+
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+check_for_update_on_startup = false
+
+[tui]
+theme = "gruvbox-dark"
+status_line = ["model-with-reasoning", "current-dir", "thread-name", "context-used", "git-branch", "branch-changes", "run-state", "task-progress", "profile"]
+status_line_use_colors = true
+fullscreen_transcript = true
+
+[marketplaces.mattpocock]
+source_type = "git"
+source = "https://github.com/mattpocock/skills.git"
+
+[plugins."mattpocock-skills@mattpocock"]
+enabled = true
+
+[notice]
+hide_rate_limit_model_nudge = true

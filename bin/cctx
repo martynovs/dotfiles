@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+#
+# cctx <name> [claude args...] — run claude with CLAUDE_CONFIG_DIR=~/.claude-<name>.
+#
+# On first use the config dir is created with a relative symlink to every entry of ~/.claude-shared
+# (settings, history, projects, plugins, skills, ...), like ~/.claude-w. Everything else claude writes
+# there (.claude.json with the login, caches, policy files) stays per-context. An existing dir is never
+# touched, so links added or removed by hand survive.
+#
+# ~/.claude-<name>/.env, if present, is sourced with every assignment exported. It is shell, not dotenv:
+# quote values that contain spaces.
+#
+# ~/.claude-<name>/args, if present, holds default claude arguments, one per line, unquoted. A line
+# `--flag value with spaces` is split at its first run of whitespace into the flag and one value; any
+# other line is one argument as written. Blank lines and lines starting with # are skipped. They go
+# before the arguments given on the command line.
+
+set -euo pipefail
+
+name="${1:-}"
+if [[ -z $name || $name == -* || $name == */* || $name == . || $name == .. ]]; then
+    echo "usage: cctx <name> [claude args...]" >&2
+    exit 2
+fi
+shift
+
+shared="$HOME/.claude-shared"
+dir="$HOME/.claude-$name"
+
+if [[ ! -e $dir ]]; then
+    [[ -d $shared ]] || { echo "cctx: $shared does not exist." >&2; exit 1; }
+
+    mkdir "$dir"
+    shopt -s dotglob nullglob
+    for entry in "$shared"/*; do
+        ln -s "../.claude-shared/${entry##*/}" "$dir/${entry##*/}"
+    done
+    shopt -u dotglob nullglob
+
+    (umask 077 && echo "# Sourced by cctx before starting claude; every assignment is exported." >"$dir/.env")
+    echo "cctx: created $dir" >&2
+fi
+
+if [[ -f $dir/.env ]]; then
+    set -a
+    # shellcheck source=/dev/null
+    source "$dir/.env"
+    set +a
+fi
+
+defaults=()
+if [[ -f $dir/args ]]; then
+    while IFS= read -r line || [[ -n $line ]]; do
+        [[ -z $line || $line == \#* ]] && continue
+        if [[ $line =~ ^(-[^[:space:]=]+)[[:space:]]+(.*[^[:space:]]) ]]; then
+            defaults+=("${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}")
+        else
+            defaults+=("$line")
+        fi
+    done <"$dir/args"
+fi
+
+export CLAUDE_CONFIG_DIR="$dir"
+exec claude ${defaults[@]+"${defaults[@]}"} "$@"

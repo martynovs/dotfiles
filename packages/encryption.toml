@@ -1,0 +1,13 @@
+[bootstrap.packages]
+# Security keys
+"brew:gnupg" = { os = "macos" } # OpenPGP encryption and signing
+"brew:libfido2" = { os = "macos" } # FIDO2 security key library
+"brew:ykman" = { os = "macos" } # Configure a YubiKey
+"brew:yubikey-agent" = { os = "macos" } # SSH agent backed by a YubiKey
+"brew-cask:yubico-authenticator" = { os = "macos" } # YubiKey companion app
+
+[tools]
+age = { version = "latest", lazy = true } # Simple file encryption
+age-plugin-yubikey = { version = "latest", lazy = true, lazy_bins = ["age-plugin-yubikey"] } # age encryption with YubiKey identities
+"github:remko/age-plugin-se" = { version = "latest", os = ["macos"], lazy = true, lazy_bins = ["age-plugin-se"] } # age encryption with the Apple Secure Enclave
+sops = { version = "latest", lazy = true } # Encrypt secrets in files

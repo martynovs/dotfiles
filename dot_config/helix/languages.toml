@@ -1,0 +1,30 @@
+[[language]]
+name = "c-sharp"
+scope = "source.cs"
+roots = [".sln", ".csproj"]
+file-types = ["cs", "csx"]
+auto-format = true
+language-servers = ["roslyn"]
+
+[language-server.roslyn]
+command = "roslyn-language-server"
+args = ["--stdio", "--autoLoadProjects"]
+timeout = 120
+
+[[language]]
+name = "rust"
+language-servers = ["rust-glancer"]
+formatter = { command = "rustfmt" }
+auto-format = true
+
+[language-server.rust-glancer]
+command = "rust-glancer"
+args = ["lsp"]
+
+[[language]]
+name = "python"
+language-servers = ["ty"]
+
+[language-server.ty]
+command = "ty"
+args = ["server"]

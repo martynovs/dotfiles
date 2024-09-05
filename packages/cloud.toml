@@ -1,0 +1,12 @@
+[bootstrap.packages]
+"brew-cask:session-manager-plugin" = { os = "macos" } # AWS Session Manager plugin for the AWS CLI
+
+[tools]
+aws-cli = { version = "latest", lazy = true } # AWS command-line interface
+opentofu = { version = "latest", lazy = true } # Infrastructure as code, a Terraform fork
+crane = { version = "latest", lazy = true } # Work with container registries
+dive = { version = "latest", lazy = true } # Explore the layers of a container image
+helm = { version = "latest", lazy = true } # Kubernetes package manager
+k9s = { version = "latest", lazy = true } # Kubernetes TUI
+kompose = { version = "latest", lazy = true } # Convert Docker Compose files to Kubernetes
+kustomize = { version = "latest", lazy = true } # Customize Kubernetes YAML

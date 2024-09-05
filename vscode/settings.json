@@ -1,0 +1,168 @@
+{
+    "chat.agent.maxRequests": 250,
+    "chat.tools.autoApprove": true,
+    "chat.tools.urls.autoApprove": {
+        "https://raw.githubusercontent.com": {
+            "approveRequest": false,
+            "approveResponse": true
+        }
+    },
+    "chat.viewSessions.orientation": "stacked",
+    "claudeCode.preferredLocation": "sidebar",
+    "cmake.configureOnEdit": false,
+    "cmake.configureOnOpen": false,
+    "cmake.showConfigureWithDebuggerNotification": false,
+    "debug.allowBreakpointsEverywhere": true,
+    "diffEditor.codeLens": true,
+    "diffEditor.ignoreTrimWhitespace": true,
+    "diffEditor.renderSideBySide": false,
+    "docker.extension.enableComposeLanguageServer": false,
+    "docker.lsp.experimental.scout.notPinnedDigest": true,
+    "docker.lsp.experimental.scout.recommendedTag": true,
+    "docker.lsp.telemetry": "off",
+    "dotfiles.installCommand": "install.sh",
+    "dotfiles.repository": "martynovs/dotfiles",
+    "editor.accessibilitySupport": "off",
+    "editor.fontFamily": "'FiraCode Nerd Font', Menlo, Monaco, 'Courier New', monospace",
+    "editor.fontLigatures": true,
+    "editor.fontSize": 14,
+    "editor.guides.bracketPairs": true,
+    "editor.guides.highlightActiveBracketPair": false,
+    "editor.inlineSuggest.suppressSuggestions": true,
+    "editor.minimap.enabled": false,
+    "editor.mouseWheelZoom": true,
+    "editor.suggestSelection": "first",
+    "editor.unicodeHighlight.ambiguousCharacters": false,
+    "editor.unicodeHighlight.nonBasicASCII": false,
+    "explorer.confirmDelete": false,
+    "explorer.confirmDragAndDrop": false,
+    "files.associations": {
+        "*.hcl": "opentofu"
+    },
+    "files.exclude": {
+        "**/__pycache__": true,
+        "**/.jj": true,
+        "**/.pytest_cache": true,
+        "**/.ruff_cache": true,
+        "**/.venv": true,
+        "**/*.egg-info": true,
+        "target/": true
+    },
+    "fish.path.fish": "/opt/homebrew/bin/fish",
+    "git.autofetch": true,
+    "git.blame.editorDecoration.enabled": false,
+    "git.openRepositoryInParentFolders": "always",
+    "git.replaceTagsWhenPull": true,
+    "github.copilot.nextEditSuggestions.enabled": true,
+    "go.toolsManagement.autoUpdate": true,
+    "json.schemaDownload.trustedDomains": {
+        "https://developer.microsoft.com/json-schemas/": true,
+        "https://json-schema.org/": true,
+        "https://json.schemastore.org/": true,
+        "https://models.dev": true,
+        "https://opencode.ai": true,
+        "https://raw.githubusercontent.com/devcontainers/spec/": true,
+        "https://raw.githubusercontent.com/microsoft/vscode/": true,
+        "https://schemastore.azurewebsites.net/": true,
+        "https://www.schemastore.org/": true
+    },
+    "lldb.launch.sourceLanguages": [
+        "rust"
+    ],
+    "lldb.suppressUpdateNotifications": true,
+    "makefile.configureOnOpen": false,
+    "markdown-preview-enhanced.previewTheme": "atom-dark.css",
+    "outline.collapseItems": "alwaysCollapse",
+    "python.analysis.typeCheckingMode": "strict",
+    "python.defaultInterpreterPath": "/opt/homebrew/bin/python3",
+    "remote.SSH.remotePlatform": {
+        "fedora": "linux"
+    },
+    "rust-glancer.workspace.linkedProjects": [
+        "./Cargo.toml"
+    ],
+    "security.promptForLocalFileProtocolHandling": false,
+    "security.workspace.trust.untrustedFiles": "open",
+    "SQL-Formatter-VSCode.dialect": "postgresql",
+    "svg.preview.boundingBox": true,
+    "svg.preview.transparencyGrid": true,
+    "symbols.hidesExplorerArrows": false,
+    "terminal.integrated.fontSize": 16,
+    "terminal.integrated.mouseWheelZoom": true,
+    "terminal.integrated.profiles.osx": {
+        "tmux": {
+            "path": "tmux",
+            "args": [
+                "new-session",
+                "-A",
+                "-s",
+                "vscode:${workspaceFolder}"
+            ]
+        }
+    },
+    "todo-tree.general.tags": [
+        "BUG",
+        "HACK",
+        "FIXME",
+        "TODO",
+        "XXX",
+        "[ ]",
+        "[x]",
+        "todo!"
+    ],
+    "todo-tree.ripgrep.ripgrep": "/opt/homebrew/bin/rg",
+    "typescript.updateImportsOnFileMove.enabled": "always",
+    "update.showReleaseNotes": false,
+    "window.newWindowDimensions": "maximized",
+    "window.newWindowProfile": "Default",
+    "window.systemColorTheme": "dark",
+    "window.zoomLevel": 2,
+    "workbench.colorTheme": "Kary Pro Colors － Dark",
+    "workbench.editor.labelFormat": "medium",
+    "workbench.editor.showIcons": false,
+    "workbench.editor.showTabs": "single",
+    "workbench.iconTheme": "kary-pro-colors-icons",
+    "workbench.sideBar.location": "right",
+    "workbench.startupEditor": "none",
+    "[dockercompose]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[html]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[javascript]": {
+        "editor.defaultFormatter": "vscode.typescript-language-features"
+    },
+    "[javascriptreact]": {
+        "editor.defaultFormatter": "vscode.typescript-language-features"
+    },
+    "[json]": {
+        "editor.colorDecorators": true,
+        "editor.colorDecoratorsActivatedOn": "clickAndHover",
+        "editor.defaultColorDecorators": "always",
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[jsonc]": {
+        "editor.defaultFormatter": "vscode.json-language-features"
+    },
+    "[rust]": {
+        "editor.defaultFormatter": "rust-glancer.rust-glancer",
+        "editor.formatOnSave": true
+    },
+    "[scss]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[typescript]": {
+        "editor.defaultFormatter": "vscode.typescript-language-features"
+    },
+    "[typescriptreact]": {
+        "editor.defaultFormatter": "vscode.typescript-language-features"
+    },
+    "window.confirmSaveUntitledWorkspace": false,
+    "redhat.telemetry.enabled": false,
+    "sqldeveloper.telemetry.enabled": false,
+    "sqldeveloper.datagrid.fontFamily": "Menlo, Monaco, 'Courier New', monospace",
+    "sqldeveloper.logging.enable": false,
+    "markdown-preview-enhanced.enablePreviewZenMode": false,
+    "[typespec]": {}
+}

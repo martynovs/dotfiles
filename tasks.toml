@@ -1,0 +1,55 @@
+# Setup steps run by `mise bootstrap`, and the set picker. Linked as ~/.config/mise/tasks.toml.
+[fish-plugins]
+description = "Install the plugins listed in fish_plugins"
+# Homebrew provides fisher on macOS; elsewhere it is downloaded for this run.
+run = 'PATH="{{ system_brew_prefix }}/bin:$PATH" fish -c "type -q fisher; or curl -fsSL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source; fisher update"'
+
+[tmux-plugins]
+description = "Install tmux plugins through tpm"
+run = 'PATH="{{ system_brew_prefix }}/bin:$PATH" "$HOME/.tmux/plugins/tpm/bin/install_plugins"'
+
+[git-identity]
+description = "Ask for the git name and email when ~/.gitconfig has none; run it after bootstrap"
+raw = true # the prompt needs the terminal
+run = '''
+if [ ! -t 0 ]; then
+  echo "git-identity asks questions: run it in a terminal." >&2
+  exit 1
+fi
+for key in user.name user.email; do
+  [ -n "$(git config --get "$key")" ] && continue
+  printf '%s: ' "$key"
+  read -r value
+  [ -z "$value" ] || git config --file "$HOME/.gitconfig" "$key" "$value"
+done
+'''
+
+[bootstrap]
+description = "Setup that has no declarative section"
+depends = ["fish-plugins", "tmux-plugins"]
+
+[pick-sets]
+description = "Choose this machine's package sets and apply them"
+run = '''
+dir="${MISE_CONFIG_DIR:-$HOME/.config/mise}"
+# The sets are the env names the config uses: in package entries and in config.<name>.toml.
+all=$({
+  cat "$dir"/conf.d/*.toml | grep -oE 'env = "[^"]+"' | sed 's/^env = "//; s/"$//'
+  for f in "$dir"/config.*.toml; do [ -e "$f" ] && basename "$f" .toml | sed 's/^config\.//'; done
+} | sort -u)
+[ -n "$all" ] || { echo "no optional sets found in $dir" >&2; exit 1; }
+# mise puts the saved sets in MISE_ENV; start with them ticked, since the new picks replace them.
+picked=$(gum choose --no-limit --header "Optional system packages:" \
+  --selected="${MISE_ENV:-}" $all) || exit 0 # cancelled
+sets=$(printf '%s' "$picked" | paste -sd, -)
+if [ -n "$sets" ]; then
+  exec mise -E "$sets" bootstrap --save-env
+fi
+# Nothing ticked: save an empty list, keeping the other keys in the file.
+saved="$dir/miserc.local.toml"
+if [ -f "$saved" ]; then
+  rest=$(sed 's/^env[[:space:]]*=.*/env = []/' "$saved")
+  printf '%s\n' "$rest" > "$saved"
+fi
+exec env -u MISE_ENV mise bootstrap
+'''

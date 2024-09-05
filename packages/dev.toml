@@ -1,0 +1,64 @@
+# Development software. A package with env = "dev" installs only when `dev` is selected;
+# the tools install the first time you run them.
+# Where a program has both lines, macOS uses Homebrew and Linux uses mise.
+[bootstrap.packages]
+# Runtimes
+"brew:node" = { os = "macos", env = "dev" } # Node.js runtime
+"brew:python@3.15" = { os = "macos", env = "dev" } # Python interpreter; VS Code settings use python3
+"brew:oven-sh/bun/bun" = { os = "macos", env = "dev" } # JavaScript runtime and toolkit
+"brew-cask:dotnet-sdk" = { os = "macos", env = "dotnet" } # .NET 11 SDK installer; optional, select `dotnet`
+"brew-cask:dotnet-sdk@10" = { os = "macos", env = "dotnet" } # .NET 10 SDK installer; optional, select `dotnet`
+
+[tools]
+# Runtimes
+node = { version = "lts", os = ["linux"], lazy = true } # Node.js runtime
+python = { version = "latest", os = ["linux"], lazy = true } # Python interpreter
+bun = { version = "latest", os = ["linux"], lazy = true } # JavaScript runtime and toolkit
+dotnet = { version = "10", os = ["linux"], lazy = true, lazy_bins = ["dotnet"] } # .NET SDK
+
+pnpm = { version = "9", lazy = true } # Node package manager
+java = { version = "latest", lazy = true } # Java development kit
+uv = { version = "latest", lazy = true } # Python package and project manager
+go = { version = "latest", lazy = true } # Go toolchain
+
+# Language servers
+"npm:typescript-language-server" = { version = "latest", lazy = true, lazy_bins = ["typescript-language-server"] } # TypeScript language server
+"dotnet:roslyn-language-server" = { version = "latest", prerelease = true, lazy = true, lazy_bins = ["roslyn-language-server"] } # Microsoft's Roslyn C# language server; only prereleases are published
+"npm:fish-lsp" = { version = "latest", lazy = true, lazy_bins = ["fish-lsp"] } # fish language server
+"github:terror/just-lsp" = { version = "latest", lazy = true, lazy_bins = ["just-lsp"] } # Language server for justfiles
+"go:golang.org/x/tools/gopls" = { version = "latest", lazy = true, lazy_bins = ["gopls"] } # Go language server
+ty = { version = "latest", lazy = true } # Python type checker and language server
+"cargo:kdl-lsp" = { version = "latest", lazy = true, lazy_bins = ["kdl-lsp"] } # KDL language server
+"cargo:kdlfmt" = { version = "latest", lazy = true, lazy_bins = ["kdlfmt"] } # KDL formatter
+
+# JSON, TOML, YAML and other data
+yq = { version = "latest", lazy = true } # YAML processor
+dasel = { version = "latest", lazy = true } # Query and edit JSON, TOML, YAML, XML and CSV
+"aqua:JFryy/qq" = { version = "latest", lazy = true, lazy_bins = ["qq"] } # Query and convert between config formats
+"aqua:wader/fq" = { version = "latest", lazy = true, lazy_bins = ["fq"] } # jq for binary formats
+fx = { version = "latest", lazy = true } # Terminal JSON viewer
+jqp = { version = "latest", lazy = true } # TUI playground for jq
+htmlq = { version = "latest", lazy = true } # jq for HTML
+"cargo:toml2json" = { version = "latest", lazy = true, lazy_bins = ["toml2json"] } # Convert TOML to JSON
+
+# Web and API
+"npm:vite-plus" = { version = "latest", lazy = true, lazy_bins = ["vp", "vpr", "vpx"] } # Web development toolchain
+xh = { version = "latest", lazy = true } # HTTP client
+mkcert = { version = "latest", lazy = true } # Locally trusted development certificates
+"pypi:posting" = { version = "latest", lazy = true, lazy_bins = ["posting"] } # API client TUI
+"github:unkn0wn-root/resterm" = { version = "latest", lazy = true, lazy_bins = ["resterm"] } # API client TUI for HTTP, GraphQL and gRPC
+"github:felangga/chiko" = { version = "latest", lazy = true, lazy_bins = ["chiko"] } # gRPC client TUI
+
+# TLA+
+"github:tlaplus-community/tlauc" = { version = "latest", lazy = true, lazy_bins = ["tlauc"] } # Convert TLA+ specs between ASCII and Unicode
+
+# Colors
+pastel = { version = "latest", lazy = true } # Generate and convert colors
+
+# Databases
+duckdb = { version = "latest", lazy = true } # In-process analytical SQL database
+
+# Other tools
+usage = { version = "latest", lazy = true } # CLI specification tool
+hyperfine = { version = "latest", lazy = true } # Command-line benchmarking
+"github:devmatteini/dra" = { version = "latest", lazy = true, lazy_bins = ["dra"] } # Download GitHub release assets

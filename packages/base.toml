@@ -1,0 +1,100 @@
+# Installed on every machine.
+# macOS: Homebrew. Linux: mise tools where possible, otherwise the distro package.
+# The sections are the same in both blocks; a tool with lazy = true installs on first use.
+[bootstrap.packages]
+# Distro basics
+"apt:build-essential" = "latest" # C compiler and build tools
+"apt:ca-certificates" = "latest" # Trusted TLS root certificates
+"dnf:gcc" = "latest" # C compiler
+"dnf:procps-ng" = "latest" # ps, top and other process tools
+
+# Shell
+zsh = "latest" # Shell
+fish = "latest" # Shell
+"brew:fisher" = { os = "macos" } # fish plugin manager
+"brew:starship" = { os = "macos" } # Shell prompt
+"brew:zoxide" = { os = "macos" } # cd that learns your directories
+"brew:direnv" = { os = "macos" } # Load environment variables per directory
+"brew:gum" = { os = "macos" } # Interactive prompts for shell scripts
+
+# Git
+"brew:git" = { os = "macos" } # Version control; newer than the Apple copy. Linux needs git before bootstrap
+"brew:git-lfs" = { os = "macos" } # Large files in git; dot_config/git/lfs needs it
+"brew:lazygit" = { os = "macos" } # Git TUI
+"brew:gh" = { os = "macos" } # GitHub CLI
+"brew:glab" = { os = "macos" } # GitLab CLI
+"brew:gitea-cli" = { os = "macos" } # Official Gitea CLI
+"brew:tea" = { os = "macos" } # Forgejo/Gitea CLI
+"brew:worktrunk" = { os = "macos" } # Git worktree manager
+"brew:git-delta" = { os = "macos" } # Syntax-highlighting pager for git and diff
+"brew:diff-so-fancy" = { os = "macos" } # Readable git diffs
+"brew:difftastic" = { os = "macos" } # Diff that understands syntax
+
+# Files and search
+nnn = "latest" # Terminal file manager
+"brew:eza" = { os = "macos" } # Modern ls
+"brew:fd" = { os = "macos" } # Fast alternative to find
+"brew:fzf" = { os = "macos" } # Fuzzy finder
+"brew:ripgrep" = { os = "macos" } # Fast recursive search; VS Code settings use its path
+"brew:bat" = { os = "macos" } # cat with syntax highlighting
+"brew:bat-extras" = { os = "macos" } # batman, batgrep and other scripts built on bat
+"brew:sd" = { os = "macos" } # Find and replace, a simpler sed
+"brew:jq" = { os = "macos" } # JSON processor
+"brew:just" = { os = "macos" } # Command runner
+"brew:tokei" = { os = "macos" } # Count lines of code
+"brew:p7zip" = { os = "macos" } # 7-Zip archiver
+
+# System
+"brew:btop" = { os = "macos" } # Resource monitor
+"brew:coreutils" = { os = "macos" } # GNU file, shell and text utilities
+"brew:gnu-tar" = { os = "macos" } # GNU tar
+"brew:util-linux" = { os = "macos" } # Linux system utilities
+
+[tools]
+# System
+btop = { version = "latest", os = ["linux"], lazy = true } # Resource monitor
+duf = { version = "latest", lazy = true } # Disk usage overview, a nicer df
+gdu = { version = "latest", lazy = true } # Disk usage analyzer
+
+# TMUX
+tmux = { version = "latest" } # Terminal multiplexer
+"aqua:joshmedeski/sesh" = { version = "latest" } # tmux session manager
+
+# Editors
+helix = { version = "latest", lazy = true } # Modal text editor
+neovim = { version = "latest", lazy = true, lazy_bins = ["nvim"] } # Vim-based text editor
+
+# Shell
+starship = { version = "latest", os = ["linux"] } # Shell prompt
+zoxide = { version = "latest", os = ["linux"] } # cd that learns your directories
+direnv = { version = "latest", os = ["linux"] } # Load environment variables per directory
+gum = { version = "latest", os = ["linux"] } # Interactive prompts for shell scripts
+
+# Git
+lazygit = { version = "latest", os = ["linux"], lazy = true } # Git TUI
+git-lfs = { version = "latest", os = ["linux"] } # Large files in git
+gh = { version = "latest", os = ["linux"], lazy = true } # GitHub CLI
+glab = { version = "latest", os = ["linux"], lazy = true } # GitLab CLI
+"forgejo:gitea/cli" = { version = "latest", os = ["linux"], lazy = true, lazy_bins = ["gt"], api_url = "https://gitea.com/api/v1", bin = "gt" } # Official Gitea CLI
+"forgejo:gitea/tea" = { version = "latest", os = ["linux"], lazy = true, lazy_bins = ["tea"], api_url = "https://gitea.com/api/v1", bin = "tea" } # Gitea server CLI
+worktrunk = { version = "latest", os = ["linux"], lazy = true } # Git worktree manager
+delta = { version = "latest", os = ["linux"], lazy = true } # Syntax-highlighting pager for git and diff
+"github:so-fancy/diff-so-fancy" = { version = "latest", os = ["linux"], lazy = true, lazy_bins = ["diff-so-fancy"] } # Readable git diffs
+difftastic = { version = "latest", os = ["linux"], lazy = true } # Diff that understands syntax
+
+# Logs
+"aqua:walles/moor" = { version = "latest", lazy = true, lazy_bins = ["moor"] } # Pager
+"aqua:bensadeh/tailspin" = { version = "latest", lazy = true, lazy_bins = ["tspin"] } # Log file highlighter
+
+# Files and search
+"aqua:eza-community/eza" = { version = "latest", os = ["linux"], lazy = true, lazy_bins = ["eza"] } # Modern ls
+fd = { version = "latest", os = ["linux"] } # Fast alternative to find
+fzf = { version = "latest", os = ["linux"] } # Fuzzy finder
+ripgrep = { version = "latest", os = ["linux"] } # Fast recursive search
+bat = { version = "latest", os = ["linux"] } # cat with syntax highlighting
+bat-extras = { version = "latest", os = ["linux"] } # batman, batgrep and other scripts built on bat
+sd = { version = "latest", os = ["linux"] } # Find and replace, a simpler sed
+jq = { version = "latest", os = ["linux"] } # JSON processor
+just = { version = "latest", os = ["linux"] } # Command runner
+"cargo:tokei" = { version = "latest", os = ["linux"], lazy = true, lazy_bins = ["tokei"] } # Count lines of code
+7zip = { version = "latest", os = ["linux"], lazy = true } # 7-Zip archiver; the command is 7zz, not 7z

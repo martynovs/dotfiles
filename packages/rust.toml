@@ -1,0 +1,45 @@
+# Rust: toolchain, language server, compiler cache and cargo tools.
+# macOS uses Homebrew for the packages (with `dev` selected); config.dev.toml sets up cargo and llvm-tools.
+[bootstrap.packages]
+"brew:rustup" = { os = "macos", env = "dev" } # Rust toolchain installer
+"brew:sccache" = { os = "macos", env = "dev" } # Compiler cache; cargo calls it (see config.dev.toml)
+"brew:cargo-binstall" = { os = "macos", env = "dev" } # Install Rust binaries without compiling
+
+[tools]
+# Toolchain and compiler cache on Linux (sccache installs during bootstrap)
+rust = { version = "stable", components = "llvm-tools-preview", os = ["linux"], lazy = true } # Rust toolchain; installed through rustup
+sccache = { version = "latest", os = ["linux"] } # Compiler cache
+cargo-binstall = { version = "latest", os = ["linux"], lazy = true } # Install Rust binaries without compiling
+
+# Language server
+"github:rust-glancer/rust-glancer" = { version = "latest", lazy = true, lazy_bins = ["rust-glancer"] } # Rust language server with low memory use
+
+# Cargo tools
+cargo-deny = { version = "latest", lazy = true } # Lint Rust dependencies
+cargo-nextest = { version = "latest", lazy = true } # Rust test runner
+"github:minikin/cargo-crap" = { version = "latest", lazy = true, lazy_bins = ["cargo-crap"] } # Find complex, untested functions
+"aqua:taiki-e/cargo-llvm-cov" = { version = "latest", lazy = true, lazy_bins = ["cargo-llvm-cov"] } # Rust code coverage using LLVM
+"aqua:rustsec/rustsec/cargo-audit" = { version = "latest", lazy = true, lazy_bins = ["cargo-audit"] } # Audit Rust dependencies for vulnerabilities
+"github:cargo-generate/cargo-generate" = { version = "latest", lazy = true, lazy_bins = ["cargo-generate"] } # Create a project from a template
+"github:Boshen/cargo-shear" = { version = "latest", lazy = true, lazy_bins = ["cargo-shear"] } # Remove unused Rust dependencies
+"github:EmbarkStudios/cargo-about" = { version = "latest", lazy = true, lazy_bins = ["cargo-about"] } # List the licenses of Rust dependencies
+"github:kbknapp/cargo-outdated" = { version = "latest", lazy = true, lazy_bins = ["cargo-outdated"] } # Show outdated Rust dependencies
+"github:obi1kenobi/cargo-semver-checks" = { version = "latest", lazy = true, lazy_bins = ["cargo-semver-checks"] } # Check crates for semver violations
+"github:rust-secure-code/cargo-auditable" = { version = "latest", lazy = true, lazy_bins = ["cargo-auditable"] } # Embed dependency info in Rust binaries
+"github:tareqimbasher/cargo-seek" = { version = "latest", lazy = true, lazy_bins = ["cargo-seek"] } # Search and install crates in a TUI
+"github:xd009642/tarpaulin" = { version = "latest", lazy = true, lazy_bins = ["cargo-tarpaulin"] } # Rust code coverage
+"cargo:bacon" = { version = "latest", lazy = true, lazy_bins = ["bacon"] } # Background Rust checker
+"cargo:cargo-expand" = { version = "latest", lazy = true, lazy_bins = ["cargo-expand"] } # Show Rust macro expansion
+"cargo:cargo-hakari" = { version = "latest", lazy = true, lazy_bins = ["cargo-hakari"] } # Manage workspace-hack crates to speed up builds
+"cargo:cargo-selector" = { version = "latest", lazy = true, lazy_bins = ["cargo-selector"] } # Pick and run binary or example targets
+"cargo:cargo-sort-derives" = { version = "latest", lazy = true, lazy_bins = ["cargo-sort-derives"] } # Sort derive attributes
+"cargo:cargo-bloat" = { version = "latest", lazy = true, lazy_bins = ["cargo-bloat"] } # Find what takes space in a Rust binary
+"cargo:cargo-duplicates" = { version = "latest", lazy = true, lazy_bins = ["cargo-duplicates"] } # List crates built in more than one version
+"cargo:cargo-info" = { version = "latest", lazy = true, lazy_bins = ["cargo-info"] } # Show crate details from crates.io
+"cargo:cargo-modules" = { version = "latest", lazy = true, lazy_bins = ["cargo-modules"] } # Show a crate's module tree
+"cargo:cargo-progenitor" = { version = "latest", lazy = true, lazy_bins = ["cargo-progenitor"] } # Generate a Rust client from OpenAPI
+"cargo:cargo-show-asm" = { version = "latest", lazy = true, lazy_bins = ["cargo-asm"] } # Show the assembly of Rust code
+"cargo:cargo-unused-features" = { version = "latest", lazy = true, lazy_bins = ["unused-features"] } # Find unused crate features
+"cargo:kani-verifier" = { version = "latest", lazy = true, lazy_bins = ["cargo-kani", "kani"] } # Rust model checker
+"cargo:rustdoc-md" = { version = "latest", lazy = true, lazy_bins = ["rustdoc-md"] } # Convert rustdoc JSON to markdown
+"cargo:tomato-toml" = { version = "latest", lazy = true, lazy_bins = ["tomato"] } # Get and set TOML values, keeping comments
