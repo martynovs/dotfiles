@@ -1,0 +1,11 @@
+[tools]
+glow = { version = "latest", lazy = true } # Render markdown in the terminal
+marp-cli = { version = "latest", lazy = true } # Turn markdown into slides
+mdbook = { version = "latest", lazy = true } # Build books from markdown
+pandoc = { version = "latest", lazy = true } # Document converter
+typst = { version = "latest", lazy = true } # Markup-based typesetting
+tinymist = { version = "latest", lazy = true } # Typst language server
+"aqua:asciinema/asciinema" = { version = "latest", lazy = true, lazy_bins = ["asciinema"] } # Terminal session recorder
+"aqua:charmbracelet/freeze" = { version = "latest", lazy = true, lazy_bins = ["freeze"] } # Images of code and terminal output
+"aqua:mfontanini/presenterm" = { version = "latest", lazy = true, lazy_bins = ["presenterm"] } # Markdown slideshows in the terminal
+"github:max-niederman/ttyper" = { version = "latest", lazy = true, lazy_bins = ["ttyper"] } # Terminal typing test

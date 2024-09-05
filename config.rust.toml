@@ -1,0 +1,20 @@
+# Loaded when the `rust` set is selected. Points cargo at sccache, which packages/rust.toml installs.
+# It lives here because mise cannot limit a dotfile edit to a set from another file.
+[dotfile_groups.cargo]
+root = "dot_cargo"
+target = "~/.cargo"
+exclude = ["/*"]
+
+[dotfile_groups.cargo.entries]
+"~/.cargo/config.toml/sccache" = { source = "config.toml", merge = true }
+
+# cargo-llvm-cov needs rustup's llvm-tools. On Linux the rust tool in packages/rust.toml adds it.
+[bootstrap.hooks.post-tools]
+description = "Add llvm-tools to the Rust toolchain"
+run = '''
+[ "$(uname)" = Darwin ] || exit 0
+PATH="/opt/homebrew/opt/rustup/bin:$PATH"
+command -v rustup >/dev/null || exit 0
+rustup show active-toolchain >/dev/null 2>&1 || rustup default stable
+rustup component add llvm-tools-preview
+'''

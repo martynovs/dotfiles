@@ -1,0 +1,69 @@
+# Software that exists only for macOS. Installed on every Mac.
+# The defaults and the hook below also apply on every Mac.
+[bootstrap.packages]
+# System
+"brew:mole" = { os = "macos" } # Mac cleanup from the terminal
+"brew-cask:puremac" = { os = "macos" } # App manager and system cleaner
+"brew-cask:betterdisplay" = { os = "macos" } # Display management
+
+# Terminal
+"brew-cask:ghostty" = { os = "macos" } # Terminal emulator
+"brew:terminal-notifier" = { os = "macos" } # Send macOS notifications
+"brew-cask:font-fira-code-nerd-font" = { os = "macos" } # FiraCode Nerd Font
+"brew-cask:font-jetbrains-mono-nerd-font" = { os = "macos" } # JetBrains Mono Nerd Font
+
+# Basic apps
+"brew-cask:raycast" = { os = "macos" } # Launcher
+"brew-cask:rectangle" = { os = "macos" } # Window management with shortcuts
+"brew-cask:brave-browser" = { os = "macos" } # Privacy-focused web browser
+"brew-cask:raindropio" = { os = "macos" } # Bookmark manager
+"brew-cask:telegram" = { os = "macos" } # Messaging app
+"brew-cask:iina" = { os = "macos" } # Media player
+
+# Keyboard/mouse and hotkeys
+"brew-cask:linearmouse" = { os = "macos" } # Customize mouse behavior
+"brew-cask:hammerspoon" = { os = "macos" } # macOS automation with Lua
+# "brew-cask:homerow" = { os = "macos" } # Click anything from the keyboard
+# "brew-cask:karabiner-elements" = { os = "macos" } # Keyboard customizer
+# "brew-cask:key-codes" = { os = "macos" } # Show key codes and modifiers
+# "brew-cask:leader-key" = { os = "macos" } # Launcher driven by key sequences
+# "brew:kanata" = { os = "macos" } # Keyboard remapper
+# "brew:koekeishiya/formulae/skhd" = { os = "macos" } # Hotkey daemon
+
+# Network
+"brew:sing-box" = { os = "macos" } # Proxy platform
+"brew-cask:localsend" = { os = "macos" } # Share files over the local network
+
+# Development and productivity
+"brew-cask:obsidian" = { os = "macos" } # Markdown knowledge base
+"brew-cask:devtoys" = { os = "macos" } # Developer utilities
+"brew-cask:fork" = { os = "macos" } # Git client
+"brew-cask:zed" = { os = "macos" } # Code editor
+"brew-cask:visual-studio-code" = { os = "macos" } # Code editor
+
+# Screen capture
+# "brew-cask:cleanshot" = { os = "macos" } # Screenshots and screen recording
+# "brew-cask:keycastr" = { os = "macos" } # Show keystrokes on screen
+# "brew-cask:shottr" = { os = "macos" } # Screenshot annotation and measurement
+"brew-cask:macshot" = { os = "macos" } # Screenshots and screen recording
+"brew-cask:moonlight" = { os = "macos" } # Screen streaming client
+
+# Media
+"brew:handbrake" = { os = "macos" } # Command-line video transcoder
+"brew-cask:handbrake-app" = { os = "macos" } # Video transcoder app
+# "brew-cask:mediahuman-audio-converter" = { os = "macos" } # Audio converter
+# "brew-cask:permute" = { os = "macos" } # Convert video, audio and images
+# "brew-cask:recut" = { os = "macos" } # Remove silence from videos
+
+[bootstrap.settings.macos.defaults."com.knollsoft.Rectangle"]
+nextDisplay = { keyCode = 124, modifierFlags = 1835008 }
+previousDisplay = { keyCode = 123, modifierFlags = 1835008 }
+launchOnLogin = true
+SUEnableAutomaticChecks = false
+
+[bootstrap.hooks.post-defaults]
+description = "Restart Rectangle so shortcuts apply"
+run = 'if [ "$(uname)" = Darwin ] && pgrep -xq Rectangle; then killall Rectangle && open -a Rectangle; fi'
+
+[bootstrap.settings.macos.defaults."org.hammerspoon.Hammerspoon"]
+MJConfigFile = "~/.config/hammerspoon/init.lua"

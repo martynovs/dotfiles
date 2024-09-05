@@ -1,0 +1,5 @@
+# sccache settings. Linux reads this from ~/.config/sccache/config; macOS gets a link
+# in its Application Support folder (see config.toml).
+
+[cache.disk]
+size = 26843545600 # 25 GiB; the default is 10

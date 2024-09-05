@@ -1,0 +1,40 @@
+{
+  "lastChangelogVersion": "1.7.0",
+  "editorPaddingX": 1,
+  "defaultTools": [
+    "+codemode"
+  ],
+  "defaultProvider": "openai-codex",
+  "defaultModel": "gpt-6.2-sol",
+  "theme": "dark",
+  "packages": [
+    "git:github.com/alonw0/pi-claude-link",
+    {
+      "source": "git:github.com/mattpocock/skills",
+      "skills": [
+        "skills/engineering/*",
+        "skills/productivity/*"
+      ]
+    },
+    "npm:agent-browser",
+    "git:github.com/haydenschmitty/floorplan",
+    "git:github.com/Leonxlnx/taste-skill",
+    "git:github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "git:github.com/cursor/plugins",
+    "npm:@howarewoo/pi-subagents",
+    "npm:@martynovs/pi-token-usage-otel"
+  ],
+  "enableInstallTelemetry": false,
+  "doubleEscapeAction": "tree",
+  "tuiMode": "fullscreen",
+  "extensionChangelogVersions": {
+    "{\"source\":\"git:github.com/alonw0/pi-claude-link\",\"scope\":\"user\"}": "0.1.0",
+    "{\"source\":\"npm:@howarewoo/pi-subagents\",\"scope\":\"user\"}": "0.5.0"
+  },
+  "skills": [
+    "~/.pi/agent/git/github.com/nextlevelbuilder/ui-ux-pro-max-skill/.claude/skills",
+    "~/.pi/agent/git/github.com/cursor/plugins/harness/pstack/claude-code/skills",
+    "-~/.pi/agent/git/github.com/cursor/plugins/harness/pstack/claude-code/skills/tdd",
+    "-~/.pi/agent/git/github.com/cursor/plugins/harness/pstack/claude-code/skills/teach"
+  ]
+}

@@ -1,0 +1,95 @@
+# herdr 0.9.x config — full reference: `herdr --default-config`, https://herdr.dev/tui/docs/config-reference/
+# Validate: `herdr config check`   Apply: `herdr server reload-config` (or § shift+r)
+#
+# Keymap mirrors tmux.conf: § prefix, y/h/t/u = up/down/left/right, i/k/j/l = resize.
+# Direct shortcuts use ctrl+shift (not plain ctrl): plain ctrl+u/t/y/j/k/l are
+# shell/agent keys (kill-line, fzf, yank, newline...). Ghostty + herdr's kitty
+# keyboard protocol report ctrl+shift+letter distinctly.
+
+onboarding = false
+
+[theme]
+name = "kanagawa"
+
+[terminal]
+new_cwd = "follow"
+
+[keys]
+prefix = ["§", "ctrl+space"]
+
+detach = "prefix+±"                       # tmux: § ± (shift+§)
+workspace_picker = "prefix+space"
+next_agent = "prefix+a"                   # cycle agents (attention queue order)
+previous_agent = "prefix+shift+a"
+
+new_tab = ["prefix+w", "prefix+c"]        # tmux: § w
+switch_tab = ["prefix+1..9", "ctrl+1..9"] # tmux: § 1..9 / alt+1..9
+previous_tab = ["prefix+p", "ctrl+shift+tab"]
+next_tab = ["prefix+n", "ctrl+tab"]
+move_tab_previous = "prefix+shift+p"
+move_tab_next = "prefix+shift+n"
+rename_tab = "prefix+comma"              # default prefix+shift+t is swap_pane_left here
+rename_pane = "prefix+r"
+resize_mode = "prefix+shift+r"
+reload_config = "prefix+shift+c"
+new_workspace = "prefix+shift+o"
+
+copy_mode = "prefix+tab"                  # tmux: § tab
+cycle_pane_next = ""
+cycle_pane_previous = ""
+last_pane = "prefix+minus"                # tmux: § -
+zoom = ["prefix+0", "prefix+z"]           # tmux: § 0
+split_vertical = "prefix+|"               # side by side, tmux: § |
+split_horizontal = ["prefix+double_quote", "prefix+v"] # stacked, tmux: § " / § v
+
+# Pane focus — tmux alt+y/h/t/u
+focus_pane_up = ["ctrl+shift+y", "prefix+y"]
+focus_pane_down = ["ctrl+shift+h", "prefix+h"]
+focus_pane_left = ["ctrl+shift+t", "prefix+t"]
+focus_pane_right = ["ctrl+shift+u", "prefix+u"]
+
+# Swap panes
+swap_pane_up = "prefix+shift+y"
+swap_pane_down = "prefix+shift+h"
+swap_pane_left = "prefix+shift+t"
+swap_pane_right = "prefix+shift+u"
+
+# Resize without entering resize mode — tmux alt+i/k/j/l
+resize_pane_up = "ctrl+shift+i"
+resize_pane_down = "ctrl+shift+k"
+resize_pane_left = "ctrl+shift+j"
+resize_pane_right = "ctrl+shift+l"
+
+# Navigate mode (after prefix) uses the same direction letters
+navigate_pane_up = "y"
+navigate_pane_down = "h"
+navigate_pane_left = "t"
+navigate_pane_right = "u"
+
+[[keys.command]]
+key = "prefix+l"
+type = "popup"
+command = "lazygit"
+description = "lazygit"
+width = "90%"
+height = "90%"
+
+[ui]
+prompt_new_tab_name = false
+hide_tab_bar_when_single_tab = true
+tab_bar_right = [{ type = "zoom" }]
+pane_outer_borders = false                # tmux-style internal splitters
+pane_gaps = false
+agent_panel_sort = "priority"             # agents needing input float to top
+status_indicators = "symbols"
+window_title = "{workspace} · {terminal_title}"
+
+# Claude rows also show the session title (what it is working on)
+[ui.sidebar.agents.rows_by_agent]
+claude = [["state_icon", "workspace", "tab"], ["terminal_title_stripped"]]
+
+[ui.toast]
+delivery = "system"
+
+[experimental]
+pane_history = true                       # keep pane screen history across server restarts

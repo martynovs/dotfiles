@@ -1,0 +1,153 @@
+# Applied on every machine. packages/ holds the packages, apps and tools, one file per topic.
+min_version = "2026.11.15"
+
+[settings]
+lockfile = true
+# The repository root: follow the ~/.config/mise/config.toml link to this file, then go up one level.
+dotfiles.root = "{{ config_source | canonicalize | dirname }}"
+go.set_gobin = false # `go install` writes to ~/.go/bin, not into a Go version folder
+
+# mise reads its config from fixed names in ~/.config/mise. config.toml and config.rust.toml get
+# there by a link made by hand or by `mise bootstrap --from … --config-dir .` (see README.md);
+# dotfile entries for them would link a file onto itself in the second case. This entry deploys the
+# packages folder.
+[dotfiles."packages"]
+mode = "symlink"
+variants = [{ default = true, target = "{{ mise_config_dir }}/conf.d" }]
+
+# Steps run as the last part of `mise bootstrap`. They are defined here, not in an included task
+# file: mise will not run a bootstrap task, or anything it depends on, from an untrusted file.
+[tasks.bootstrap]
+description = "Setup that has no declarative section"
+depends = ["fish-plugins", "tmux-plugins"]
+
+[tasks.fish-plugins]
+description = "Install the plugins listed in fish_plugins"
+# Homebrew provides fisher on macOS; elsewhere it is downloaded for this run.
+run = 'PATH="{{ system_brew_prefix }}/bin:$PATH" fish -c "type -q fisher; or curl -fsSL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source; fisher update"'
+
+[tasks.tmux-plugins]
+description = "Install tmux plugins through tpm"
+run = 'PATH="{{ system_brew_prefix }}/bin:$PATH" "$HOME/.tmux/plugins/tpm/bin/install_plugins"'
+
+[bootstrap.brew]
+adopt = true             # take over identical hand-installed apps
+homebrew_metadata = true # let `brew upgrade` see casks; needs Homebrew 6.0.22+
+
+[bootstrap.repos]
+"~/.tmux/plugins/tpm" = { url = "https://github.com/tmux-plugins/tpm" }
+
+[bootstrap.mise_shell_activate]
+zsh = "shims" # global commands for zsh, and for tools and scripts that do not run through fish
+bashrc = "shims" # the same for bash; not ~/.bash_profile, which would stop ~/.profile loading
+
+[bootstrap.user]
+login_shell = "fish"
+
+# Config files that mise links or writes. Paths are relative to dotfiles.root above.
+[dotfiles]
+"~/.tmux.conf" = { content = "source-file ~/.config/tmux/tmux.conf\n" }
+"~/.tmux/tmux.conf" = { content = "run '~/.tmux/plugins/tpm/tpm'\n" }
+
+# macOS only.
+[dotfiles."~/.local/bin/askpass"]
+content = "#!/bin/sh\nexec security find-generic-password -a \"$USER\" -s login -gw\n"
+permissions = "0700"
+variants = [{ os = "macos" }]
+
+[dotfiles."vscode/settings.json"]
+mode = "symlink"
+variants = [{ os = "macos", target = "~/Library/Application Support/Code/User/settings.json" }]
+
+[dotfiles."vscode/keybindings.json"]
+mode = "symlink"
+variants = [{ os = "macos", target = "~/Library/Application Support/Code/User/keybindings.json" }]
+
+# macOS reads the sccache config from its own folder; Linux gets it from the config group below.
+[dotfiles."dot_config/sccache/config"]
+mode = "symlink"
+variants = [{ os = "macos", target = "~/Library/Application Support/Mozilla.sccache/config" }]
+
+[dotfile_groups.config]
+root = "dot_config"
+target = "~/.config"
+
+[dotfile_groups.claude]
+root = "dot_claude"
+target = "~/.claude"
+
+# Claude Code, and the tools that add their hooks, rewrite settings.json by writing a new file, which
+# would replace a link. So it is not linked: mise sets the keys the file lacks from the repo copy,
+# which holds no hooks, and everything else stays as the tools and you left it.
+[dotfile_groups.claude.entries]
+"~/.claude/settings.json/shared" = { source = "settings.json", merge = "missing" }
+
+# PATH for zsh and bash (fish sets its own in 00-env.fish): Homebrew, the formulae it leaves off
+# PATH, and ~/.local/bin, where a new machine has mise. These blocks are written before the mise
+# activation ones, which need `mise` on PATH. Each folder goes to the front in turn, so the last one
+# listed wins, as in 00-env.fish. macOS puts /usr/bin first again in zsh login
+# shells (where java is a placeholder), so ~/.zprofile moves the folders back to the front.
+[dotfiles."~/.zshenv/path"]
+block = '''
+for dir in "$HOME/.local/bin" "/opt/homebrew/sbin" "/opt/homebrew/bin" "/opt/homebrew/opt/rustup/bin" "/opt/homebrew/opt/pnpm@9/bin" "/opt/homebrew/opt/ruby/bin" "/opt/homebrew/opt/openjdk/bin"; do
+  if [ -d "$dir" ]; then
+    case ":$PATH:" in *":$dir:"*) ;; *) PATH="$dir:$PATH" ;; esac
+  fi
+done
+export PATH
+'''
+
+[dotfiles."~/.zprofile/path"]
+block = '''
+typeset -U path
+for dir in "$HOME/.local/bin" "/opt/homebrew/sbin" "/opt/homebrew/bin" "/opt/homebrew/opt/rustup/bin" "/opt/homebrew/opt/pnpm@9/bin" "/opt/homebrew/opt/ruby/bin" "/opt/homebrew/opt/openjdk/bin"; do
+  [[ -d $dir ]] && path=($dir $path)
+done
+'''
+
+[dotfiles."~/.bashrc/path"]
+block = '''
+for dir in "$HOME/.local/bin" "/opt/homebrew/sbin" "/opt/homebrew/bin" "/opt/homebrew/opt/rustup/bin" "/opt/homebrew/opt/pnpm@9/bin" "/opt/homebrew/opt/ruby/bin" "/opt/homebrew/opt/openjdk/bin"; do
+  if [ -d "$dir" ]; then
+    case ":$PATH:" in *":$dir:"*) ;; *) PATH="$dir:$PATH" ;; esac
+  fi
+done
+export PATH
+'''
+
+# Tools that run `bash -lc` (an IDE or agent probing for a command, a command over ssh) read
+# ~/.profile but skip ~/.bashrc, which Debian and Ubuntu cut short for shells that are not interactive.
+# Without the shims here such a probe answers "not installed" for every lazy tool.
+[dotfiles."~/.profile/shims"]
+block = '''
+export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"
+'''
+
+# Codex and pi get the same global instructions as Claude Code.
+[dotfiles."dot_claude/CLAUDE.md"]
+mode = "symlink"
+variants = [{ default = true, target = "~/.codex/AGENTS.md" }]
+
+[dotfile_groups.pi-instructions]
+root = "dot_claude"
+target = "~/.pi/agent"
+exclude = ["/*"] # only the entry below is linked, not the rest of dot_claude
+
+[dotfile_groups.pi-instructions.entries]
+"~/.pi/agent/AGENTS.md" = "CLAUDE.md"
+
+[dotfile_groups.codex]
+root = "dot_codex"
+target = "~/.codex"
+exclude = ["/*"] # nothing is linked; Codex writes local paths into its config, so it is merged
+
+[dotfile_groups.codex.entries]
+"~/.codex/config.toml/dotfiles" = { source = "config.toml", merge = true }
+
+[dotfile_groups.pi]
+root = "dot_pi"
+target = "~/.pi"
+
+[dotfile_groups.bin]
+root = "bin"
+target = "~/.local/bin"
