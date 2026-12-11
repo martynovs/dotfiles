@@ -3,13 +3,12 @@
 "brew-cask:stablyai/orca/orca" = { os = "macos" } # Run coding agents in git worktrees
 "brew-cask:handy" = { os = "macos" } # Speech to text
 "brew-cask:codex" = { os = "macos" } # OpenAI coding agent
-"brew:herdr" = { os = "macos" } # Terminal multiplexer for AI agents
 
 [tools]
-herdr = { version = "latest", os = ["linux"], lazy = true } # Terminal multiplexer for AI agents
 codex = { version = "latest", os = ["linux"], lazy = true } # OpenAI coding agent
+antigravity-cli = { version = "latest", lazy = true, lazy_bins = ["agy", "antigravity"] } # Google Antigravity CLI
+"aqua:earendil-works/pi" = { version = "latest", lazy = true, lazy_bins = ["pi"] } # pi coding agent
 "aqua:anthropics/claude-code" = { version = "latest", lazy = true, lazy_bins = ["claude"] } # Claude Code, Anthropic's coding agent
-"npm:@earendil-works/pi-coding-agent" = { version = "latest", lazy = true, lazy_bins = ["pi"] } # pi coding agent
 "npm:@fission-ai/openspec" = { version = "latest", lazy = true, lazy_bins = ["openspec"] } # Spec-driven development
 "npm:impeccable" = { version = "latest", lazy = true, lazy_bins = ["impeccable"] } # Design skill installer and UI anti-pattern detector
 agent-browser = { version = "latest", lazy = true } # Browser automation CLI for AI agents

@@ -144,6 +144,17 @@ exclude = ["/*"] # nothing is linked; Codex writes local paths into its config, 
 [dotfile_groups.codex.entries]
 "~/.codex/config.toml/dotfiles" = { source = "config.toml", merge = true }
 
+# Antigravity CLI rewrites settings.json and keybindings.json, which would replace a link, so both
+# are merged: settings.json gets only the keys it lacks, keybindings.json takes the repo's
+# bindings; the status line script is linked.
+[dotfile_groups.antigravity]
+root = "dot_gemini"
+target = "~/.gemini"
+
+[dotfile_groups.antigravity.entries]
+"~/.gemini/antigravity-cli/settings.json/shared" = { source = "antigravity-cli/settings.json", merge = "missing" }
+"~/.gemini/antigravity-cli/keybindings.json/shared" = { source = "antigravity-cli/keybindings.json", merge = true }
+
 [dotfile_groups.pi]
 root = "dot_pi"
 target = "~/.pi"
