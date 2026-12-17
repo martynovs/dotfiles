@@ -15,21 +15,6 @@ These OVERRIDE my defaults. Follow every one, every time.
 artifacts, validation spikes, cloned reference repos, ad-hoc DBs, dumps. Never
 write throwaway files to `/tmp` or the repo root.
 
-**`tee` operation logs into `./tmp/`** — the output of things that *do* work
-(builds, test runs, the gate, migrations, long commands), before any filter, so
-the whole log survives even when you only skim a slice:
-
-```sh
-set -o pipefail; <cmd> 2>&1 | tee ./tmp/<name>.log | tail -50
-```
-
-I read `./tmp/<name>.log`. The `set -o pipefail` is mandatory — without it the
-pipeline returns `tee`'s exit code (`0`) and a failing `<cmd>` is silently masked.
-Give each command in a multi-command call its own `tee` — never one `tee` wrapping the whole block.
-
-This is for operation logs only: plain **reads** (`cat`, `jq`, `grep`, `ls`,
-reading a file or a value) are not `tee`'d — just read them directly.
-
 ## Searching
 
 **`rg -n` and nothing else. `rg -r` is `--replace`, not "recursive".** `rg` is

@@ -61,7 +61,7 @@ export default function (pi: ExtensionAPI) {
         },
         invalidate() {},
         render(width: number): string[] {
-          const sep = theme.fg("dim", " | ");
+          const sep = theme.fg("muted", " | ");
           const model = ctx.model?.name || ctx.model?.id || "no-model";
           const thinking = pi.getThinkingLevel();
           const usage = ctx.getContextUsage()?.percent;
@@ -75,10 +75,14 @@ export default function (pi: ExtensionAPI) {
           ];
           const branch = footerData.getGitBranch();
           if (branch) {
-            parts.push(theme.fg("success", `⎇ ${branch}`)
-              + theme.fg("warning", ` ~${changed}`)
-              + theme.fg("success", ` +${added}`)
-              + theme.fg("error", ` -${removed}`));
+            const git = [theme.fg("success", "⎇") + " " + theme.fg("muted", branch)];
+            const lines = [
+              added ? theme.fg("success", `+${added}`) : "",
+              removed ? theme.fg("error", `-${removed}`) : "",
+            ].filter(Boolean);
+            if (changed) git.push(theme.fg("warning", `~${changed}`));
+            if (changed && lines.length) git.push(theme.fg("muted", ":"));
+            parts.push([...git, ...lines].join(" "));
           }
           const statuses = [...footerData.getExtensionStatuses().values()].filter(Boolean);
           if (statuses.length) parts.push(statuses.join(" "));

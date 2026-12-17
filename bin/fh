@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Launch the uv-installed Freehand with the dotfiles footer.
+set -euo pipefail
+
+tools=$(uv tool dir)
+python="$tools/freehand-ai/bin/python"
+if [[ ! -x $python ]]; then
+    echo 'fh: install Freehand first with: uv tool install freehand-ai' >&2
+    exit 1
+fi
+exec "$python" -B "${XDG_CONFIG_HOME:-$HOME/.config}/freehand/statusline.py" "$@"

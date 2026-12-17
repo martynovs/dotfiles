@@ -11,6 +11,8 @@ alias cr 'claude $claude_yolo_args -r'
 
 alias p  'pi -r'
 
+alias fr 'fh --resume'
+
 alias oc 'opencode'
 
 alias mcp 'bunx @modelcontextprotocol/inspector'
