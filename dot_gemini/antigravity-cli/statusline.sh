@@ -11,7 +11,16 @@ input=$(cat)
   (.model.effort // ""),
   (.cycle_mode // ""),
   (.workspace.current_dir // .cwd // ""),
-  (.context_window.used_percentage // 0 | floor)
+  (
+    if (.context_window.context_window_size // 0) > 0 and (.context_window.current_usage != null) then
+      (((.context_window.current_usage.input_tokens // 0)
+        + (.context_window.current_usage.cache_read_input_tokens // 0)
+        + (.context_window.current_usage.cache_creation_input_tokens // 0))
+       * 100 / .context_window.context_window_size | floor)
+    else
+      (.context_window.used_percentage // 0 | floor)
+    end
+  )
 ')
 CTX_USED="${CTX_USED:-0}"
 
