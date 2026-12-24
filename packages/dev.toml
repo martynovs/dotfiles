@@ -2,6 +2,7 @@
 # The .NET SDKs are an optional set on macOS. Where a program has both lines, macOS uses Homebrew
 # and Linux uses mise.
 [bootstrap.packages]
+"brew-cask:terminal-browser" = { os = "macos" } # Real Chromium browser inside the terminal
 # Runtimes
 "brew:node" = { os = "macos" } # Node.js runtime
 "brew:python@3.15" = { os = "macos" } # Python interpreter; VS Code settings use python3
@@ -16,7 +17,7 @@ python = { version = "latest", os = ["linux"], lazy = true } # Python interprete
 bun = { version = "latest", os = ["linux"], lazy = true } # JavaScript runtime and toolkit
 dotnet = { version = "10", os = ["linux"], lazy = true, lazy_bins = ["dotnet"] } # .NET SDK
 
-pnpm = { version = "9", lazy = true } # Node package manager
+pnpm = { version = "12", lazy = true } # Node package manager
 java = { version = "latest", lazy = true } # Java development kit
 uv = { version = "latest", lazy = true } # Python package and project manager
 go = { version = "latest", lazy = true } # Go toolchain
@@ -48,9 +49,11 @@ mkcert = { version = "latest", lazy = true } # Locally trusted development certi
 "pypi:posting" = { version = "latest", lazy = true, lazy_bins = ["posting"] } # API client TUI
 "github:unkn0wn-root/resterm" = { version = "latest", lazy = true, lazy_bins = ["resterm"] } # API client TUI for HTTP, GraphQL and gRPC
 "github:felangga/chiko" = { version = "latest", lazy = true, lazy_bins = ["chiko"] } # gRPC client TUI
+"github:martynovs/agent-browser-proxy" = { version = "latest", lazy = true, lazy_bins = ["abp"] } # Remote & local CDP browser proxy for AI agents
 
 # TLA+
 "github:tlaplus-community/tlauc" = { version = "latest", lazy = true, lazy_bins = ["tlauc"] } # Convert TLA+ specs between ASCII and Unicode
+"github:kennworx/wrq" = { version = "latest", lazy = true, lazy_bins = ["wrq"] } # Queue for TLA+, Quint and container jobs
 
 # Colors
 pastel = { version = "latest", lazy = true } # Generate and convert colors

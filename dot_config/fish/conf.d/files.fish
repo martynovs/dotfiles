@@ -7,6 +7,8 @@ abbr -a my "chown -R \$(whoami)"
 abbr -a rf "rm -rf"
 abbr -a w "command -v"
 
+alias openfiles "lsof +L1"
+
 # better top
 type -q btop; and alias top btop
 

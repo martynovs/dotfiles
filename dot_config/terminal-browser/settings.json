@@ -1,0 +1,10 @@
+{
+  "telemetry.usage": "off",
+  "telemetry.crashReports": "off",
+  "updates.check": "off",
+  "window.transparent": "on",
+  "window.rounded": "on",
+  "tabs.scroll": "on",
+  "debug.developerMode": "on",
+  "render.frameEvents": "off"
+}

@@ -1,4 +1,5 @@
 {
+    "terminal.integrated.enableImages": true,
     "chat.agent.maxRequests": 250,
     "chat.tools.autoApprove": true,
     "chat.tools.urls.autoApprove": {

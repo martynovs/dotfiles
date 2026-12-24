@@ -7,7 +7,7 @@
 [tools]
 codex = { version = "latest", os = ["linux"], lazy = true } # OpenAI coding agent
 antigravity-cli = { version = "latest", lazy = true, lazy_bins = ["agy", "antigravity"] } # Google Antigravity CLI
-"aqua:earendil-works/pi" = { version = "latest", lazy = true, lazy_bins = ["pi"] } # pi coding agent
+"npm:@earendil-works/pi-coding-agent" = { version = "latest", lazy = true, lazy_bins = ["pi"] } # pi coding agent
 "aqua:anthropics/claude-code" = { version = "latest", lazy = true, lazy_bins = ["claude"] } # Claude Code, Anthropic's coding agent
 "npm:@fission-ai/openspec" = { version = "latest", lazy = true, lazy_bins = ["openspec"] } # Spec-driven development
 "npm:impeccable" = { version = "latest", lazy = true, lazy_bins = ["impeccable"] } # Design skill installer and UI anti-pattern detector
