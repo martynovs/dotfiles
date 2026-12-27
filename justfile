@@ -76,9 +76,10 @@ mise-check:
     work="$root/tmp/mise-check"
     cfg="$work/home/.config/mise"
     mkdir -p "$cfg" "$work/system"
-    # Like a real machine: only these two are linked; the config links the packages as conf.d.
+    # Like install.sh: link the config files and conf.d before mise runs.
     ln -sfn "$root/config.toml" "$cfg/config.toml"
     ln -sfn "$root/config.rust.toml" "$cfg/config.rust.toml"
+    ln -sfn "$root/packages" "$cfg/conf.d"
     # Read only this repo's config, and keep everything mise writes inside ./tmp.
     run() {
         (cd "$root" && env -i PATH="$PATH" HOME="$work/home" MISE_ENV=rust,dotnet \
@@ -96,7 +97,6 @@ mise-check:
         fi
         echo "ok    $label"
     }
-    check "config deploys itself" dot apply --yes
     check "config files load" config ls
     check "tool command names" reshim --force
     check "dotfile sources" dot apply --dry-run

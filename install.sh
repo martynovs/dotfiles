@@ -27,7 +27,8 @@ if [ -z "$current" ] || [ "$(printf '%s\n%s\n' "$required" "$current" | sort -V 
     rm -f "$installer"
 fi
 
-# The mise config files are linked here; config.toml links the packages folder as conf.d.
+# Link the mise config files and conf.d (packages/) before bootstrap runs, so system packages
+# load in the packages phase rather than waiting for dotfiles.
 config="$HOME/.config/mise"
 if [ -L "$config" ]; then
     rm "$config" # an older setup linked the whole directory
@@ -37,6 +38,7 @@ fi
 mkdir -p "$config"
 ln -sfn "$repo/config.toml" "$config/config.toml"
 ln -sfn "$repo/config.rust.toml" "$config/config.rust.toml"
+ln -sfn "$repo/packages" "$config/conf.d"
 # Links an earlier version of this setup made, to files that no longer exist.
 for stale in config.dev.toml tasks.toml; do
     [ -L "$config/$stale" ] && rm "$config/$stale"

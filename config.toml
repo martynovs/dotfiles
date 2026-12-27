@@ -7,13 +7,9 @@ lockfile = true
 dotfiles.root = "{{ config_source | canonicalize | dirname }}"
 go.set_gobin = false # `go install` writes to ~/.go/bin, not into a Go version folder
 
-# mise reads its config from fixed names in ~/.config/mise. config.toml and config.rust.toml get
-# there by a link made by hand or by `mise bootstrap --from … --config-dir .` (see README.md);
-# dotfile entries for them would link a file onto itself in the second case. This entry deploys the
-# packages folder.
-[dotfiles."packages"]
-mode = "symlink"
-variants = [{ default = true, target = "{{ mise_config_dir }}/conf.d" }]
+# mise reads its config from fixed names in ~/.config/mise: config.toml, config.rust.toml and
+# conf.d/ (a symlink to packages/ in this repo). They get there via `mise bootstrap --from …
+# --config-dir .` (see README.md) or install.sh — before bootstrap's packages phase runs.
 
 # Steps run as the last part of `mise bootstrap`. They are defined here, not in an included task
 # file: mise will not run a bootstrap task, or anything it depends on, from an untrusted file.
