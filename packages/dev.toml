@@ -3,6 +3,7 @@
 # and Linux uses mise.
 [bootstrap.packages]
 "brew-cask:terminal-browser" = { os = "macos" } # Real Chromium browser inside the terminal
+"brew-cask:openpencil" = { os = "macos" } # Open-source design editor compatible with Figma
 # Runtimes
 "brew:node" = { os = "macos" } # Node.js runtime
 "brew:python@3.15" = { os = "macos" } # Python interpreter; VS Code settings use python3
