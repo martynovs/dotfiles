@@ -15,6 +15,7 @@ strip_blocks() {
     sed '/^# >>> mise:[^ ]* >>>/,/^# <<< mise:[^ ]* <<</d' "$file" >"$tmp"
     cat "$tmp" >"$file"
     rm -f "$tmp"
+    printf 'Removed mise blocks from %s\n' "$file"
 }
 
 main() {
@@ -27,6 +28,7 @@ main() {
 
     # 1. Unapply managed dotfiles and blocks while mise still has its config.
     if [ -x "$mise" ]; then
+        printf 'Unapplying dotfiles...\n'
         "$mise" dot unapply --force --yes </dev/null || true
     fi
 
@@ -39,11 +41,15 @@ main() {
     for rc in "$HOME/.zshrc" "$HOME/.zprofile" "$HOME/.zshenv"; do
         if [ -f "$rc" ] && ! grep -q '[^[:space:]]' "$rc"; then
             rm -f "$rc"
+            printf 'Removed empty %s\n' "$rc"
         fi
     done
 
     # 3. Remove cloned bootstrap repos and any now-empty parent directories.
-    rm -rf "$HOME/.tmux/plugins/tpm"
+    if [ -e "$HOME/.tmux/plugins/tpm" ]; then
+        rm -rf "$HOME/.tmux/plugins/tpm"
+        printf 'Removed %s/.tmux/plugins/tpm\n' "$HOME"
+    fi
     rmdir "$HOME/.tmux/plugins" "$HOME/.tmux" 2>/dev/null || true
 
     # 4. Restore login shell if it is currently fish.
@@ -58,6 +64,7 @@ main() {
     case "$current_shell" in
         */fish)
             if [ -x "$default_shell" ]; then
+                printf 'Restoring login shell to %s...\n' "$default_shell"
                 if [ "$(id -u)" -eq 0 ]; then
                     chsh -s "$default_shell" </dev/null || true
                 elif [ -r /dev/tty ]; then
@@ -69,13 +76,30 @@ main() {
 
     # 5. Remove mise, its tools, shims, bootstrap repo, cache, state, and config.
     if [ -x "$mise" ]; then
+        printf 'Removing mise...\n'
         "$mise" implode --config --yes </dev/null || true
     fi
-    rm -rf "$HOME/.config/mise" "$HOME/.local/share/mise" "$HOME/.local/state/mise" "$HOME/.cache/mise"
-    rm -f "$HOME/.local/bin/mise"
+    for path in \
+        "$HOME/.config/mise" \
+        "$HOME/.local/share/mise" \
+        "$HOME/.local/state/mise" \
+        "$HOME/.cache/mise" \
+        "$HOME/.local/bin/mise"; do
+        if [ -e "$path" ] || [ -L "$path" ]; then
+            rm -rf "$path"
+            printf 'Removed %s\n' "$path"
+        fi
+    done
     if [ "$(id -u)" -eq 0 ]; then
-        rm -rf /var/lib/mise /var/db/mise
+        for path in /var/lib/mise /var/db/mise; do
+            if [ -e "$path" ] || [ -L "$path" ]; then
+                rm -rf "$path"
+                printf 'Removed %s\n' "$path"
+            fi
+        done
     fi
+
+    printf 'Done. Open a new shell to finish cleanup.\n'
 }
 
 main "$@"
