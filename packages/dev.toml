@@ -54,7 +54,7 @@ mkcert = { version = "latest", lazy = true } # Locally trusted development certi
 
 # TLA+
 "github:tlaplus-community/tlauc" = { version = "latest", lazy = true, lazy_bins = ["tlauc"] } # Convert TLA+ specs between ASCII and Unicode
-"github:kennworx/wrq" = { version = "latest", lazy = true, lazy_bins = ["wrq"] } # Queue for TLA+, Quint and container jobs
+"github:martynovs/wrq" = { version = "latest", lazy = true, lazy_bins = ["wrq"] } # Queue for TLA+, Quint and container jobs
 
 # Colors
 pastel = { version = "latest", lazy = true } # Generate and convert colors
