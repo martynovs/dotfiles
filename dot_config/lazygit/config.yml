@@ -7,8 +7,7 @@ gui:
 promptToReturnFromSubprocess: false
 keybinding:
   universal:
-    quit: q
-    quit-alt1: §
+    quit: [q, §]
     # Listed, not scalar — a scalar REPLACES the default, silently losing ↑/↓.
     # Avoid ctrl-2..ctrl-8: the terminal encodes them as NUL/Esc/^\/^]/^^/^_/DEL,
     # so they collide with Ctrl+Space, Esc, Backspace etc. and never arrive.
