@@ -33,6 +33,15 @@ just pick-sets     # macOS: choose the optional package sets, rust and dotnet
 
 `just mise-check` checks the config in a scratch home first, without touching the machine.
 
+## Uninstall
+
+Unapplies dotfiles, removes `mise:activate` shell blocks, restores the login shell if it is `fish`,
+and removes `mise` with its config, tools, cache, and state (leaves system packages alone):
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/martynovs/dotfiles/main/uninstall.sh | sh
+```
+
 ## What is in it
 
 | Path | Contents |
