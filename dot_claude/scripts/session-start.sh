@@ -3,7 +3,7 @@ input=$(cat)
 cwd=$(printf '%s' "$input" | jq -r '.cwd // empty')
 
 # If the session dir has a justfile, surface its recipes as context so the
-# available `just` commands are known up front (see global CLAUDE.md rule).
+# available `just` commands are known up front (see shared AGENTS.md).
 # Collection mirrors ~/.config/tmux/just-menu.sh: `just --dump --dump-format
 # json` preserves file order, modules become `mod::recipe`, private recipes are
 # dropped, and each recipe keeps its parameter signature and doc comment.

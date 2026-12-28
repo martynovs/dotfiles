@@ -1,0 +1,8 @@
+statusLine:
+  preset: custom
+  leftSegments: [status]
+  rightSegments: []
+  separator: pipe
+  transparent: true
+  showHookStatus: false
+  compactThinkingLevel: false

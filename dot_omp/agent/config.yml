@@ -1,0 +1,8 @@
+symbolPreset: nerd
+composer:
+  shape: rail
+  providerIcon: false
+  bar: [path, mode, git, pr, collab, stream, cost]
+theme:
+  dark: titanium
+  light: light

@@ -48,7 +48,7 @@ curl -fsSL https://raw.githubusercontent.com/martynovs/dotfiles/main/uninstall.s
 | --- | --- |
 | `config.toml`, `config.rust.toml` | the mise config: settings, dotfile links, shell setup, macOS defaults; the second one loads with the `rust` set |
 | `packages/` | packages, apps and tools, one file per topic |
-| `dot_config/`, `dot_claude/`, `dot_pi/`, `dot_codex/`, `dot_gemini/`, `dot_cargo/` | config files, linked or merged into the matching `~/.` folders |
+| `dot_config/`, `dot_claude/`, `dot_pi/`, `dot_omp/`, `dot_codex/`, `dot_gemini/`, `dot_cargo/` | config files, linked or merged into the matching `~/.` folders |
 | `bin/` | scripts, linked into `~/.local/bin` |
 | `vscode/` | VS Code settings and keybindings |
 

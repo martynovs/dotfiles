@@ -64,6 +64,18 @@ variants = [{ os = "macos", target = "~/Library/Application Support/Code/User/ke
 mode = "symlink"
 variants = [{ os = "macos", target = "~/Library/Application Support/Mozilla.sccache/config" }]
 
+# Install the shared instructions under each agent's expected name.
+[dotfile_groups.agent-instructions]
+root = "."
+target = "~"
+exclude = ["/*"] # link only the explicit entries, not the rest of the repo
+
+[dotfile_groups.agent-instructions.entries]
+"~/.claude/CLAUDE.md" = "AGENTS.md"
+"~/.codex/AGENTS.md" = "AGENTS.md"
+"~/.pi/agent/AGENTS.md" = "AGENTS.md"
+"~/.omp/agent/AGENTS.md" = "AGENTS.md"
+
 [dotfile_groups.config]
 root = "dot_config"
 target = "~/.config"
@@ -119,19 +131,6 @@ block = '''
 export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"
 '''
 
-# Codex and pi get the same global instructions as Claude Code.
-[dotfiles."dot_claude/CLAUDE.md"]
-mode = "symlink"
-variants = [{ default = true, target = "~/.codex/AGENTS.md" }]
-
-[dotfile_groups.pi-instructions]
-root = "dot_claude"
-target = "~/.pi/agent"
-exclude = ["/*"] # only the entry below is linked, not the rest of dot_claude
-
-[dotfile_groups.pi-instructions.entries]
-"~/.pi/agent/AGENTS.md" = "CLAUDE.md"
-
 [dotfile_groups.codex]
 root = "dot_codex"
 target = "~/.codex"
@@ -154,6 +153,16 @@ target = "~/.gemini"
 [dotfile_groups.pi]
 root = "dot_pi"
 target = "~/.pi"
+
+[dotfile_groups.omp]
+root = "dot_omp"
+target = "~/.omp"
+exclude = ["/*"] # deploy only the settings and extension listed below
+
+[dotfile_groups.omp.entries]
+"~/.omp/agent/config.yml/shared" = { source = "agent/config.yml", merge = "missing" }
+"~/.omp/agent/config.yml/statusline" = { source = "agent/statusline.yml", merge = true }
+"~/.omp/agent/extensions/statusline.ts" = "agent/extensions/statusline.ts"
 
 [dotfile_groups.bin]
 root = "bin"
