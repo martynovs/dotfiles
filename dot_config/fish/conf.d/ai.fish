@@ -13,7 +13,10 @@ alias p  'pi -r'
 
 alias fr 'fh --resume'
 
-alias oc 'opencode'
+alias oc  'opencode'
+alias ocr 'opencode --resume'
+
+alias omr 'omp --resume'
 
 alias mcp 'bunx @modelcontextprotocol/inspector'
 
