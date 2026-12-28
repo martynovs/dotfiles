@@ -157,12 +157,13 @@ target = "~/.pi"
 [dotfile_groups.omp]
 root = "dot_omp"
 target = "~/.omp"
-exclude = ["/*"] # deploy only the settings and extension listed below
+exclude = ["/*"] # deploy only the settings, extension, and theme listed below
 
 [dotfile_groups.omp.entries]
 "~/.omp/agent/config.yml/shared" = { source = "agent/config.yml", merge = "missing" }
 "~/.omp/agent/config.yml/statusline" = { source = "agent/statusline.yml", merge = true }
 "~/.omp/agent/extensions/statusline.ts" = "agent/extensions/statusline.ts"
+"~/.omp/agent/themes/titanium-flat-tools.json" = "agent/themes/titanium-flat-tools.json"
 
 [dotfile_groups.bin]
 root = "bin"

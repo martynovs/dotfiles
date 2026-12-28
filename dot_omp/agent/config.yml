@@ -7,5 +7,5 @@ composer:
   providerIcon: false
   bar: [path, mode, git, pr, collab, stream, cost]
 theme:
-  dark: titanium
+  dark: titanium-flat-tools
   light: light
