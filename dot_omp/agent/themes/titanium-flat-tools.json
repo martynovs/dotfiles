@@ -32,7 +32,7 @@
     "customMessageBg": "#282d35",
     "customMessageText": "",
     "customMessageLabel": "titaniumGold",
-    "toolPendingBg": "darkTitanium",
+    "toolPendingBg": "",
     "toolSuccessBg": "",
     "toolErrorBg": "#1a0f10",
     "toolTitle": "",
