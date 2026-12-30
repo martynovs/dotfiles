@@ -162,8 +162,8 @@ exclude = ["/*"] # deploy only the settings, extension, and theme listed below
 [dotfile_groups.omp.entries]
 "~/.omp/agent/config.yml/shared" = { source = "agent/config.yml", merge = "missing" }
 "~/.omp/agent/config.yml/statusline" = { source = "agent/statusline.yml", merge = true }
-"~/.omp/agent/extensions/statusline.ts" = "agent/extensions/statusline.ts"
-"~/.omp/agent/themes/titanium-flat-tools.json" = "agent/themes/titanium-flat-tools.json"
+ "~/.omp/agent/extensions/statusline.ts" = "agent/extensions/statusline.ts"
+ "~/.omp/agent/themes/martynovs.json" = "agent/themes/martynovs.json"
 
 [dotfile_groups.bin]
 root = "bin"
