@@ -1,0 +1,34 @@
+{
+  "servers": {
+    "fish-lsp": {
+      "command": "fish-lsp",
+      "args": ["start"],
+      "fileTypes": [".fish"],
+      "languageId": "fish",
+      "rootMarkers": ["*.fish"]
+    },
+    "just-lsp": {
+      "command": "just-lsp",
+      "fileTypes": ["justfile", ".justfile", ".just"],
+      "languageId": "just",
+      "rootMarkers": ["justfile", "Justfile", ".justfile", ".Justfile", "*.just"]
+    },
+    "roslyn": {
+      "command": "roslyn-language-server",
+      "args": ["--stdio", "--autoLoadProjects"],
+      "fileTypes": [".cs", ".csx"],
+      "languageId": "csharp",
+      "rootMarkers": ["*.sln", "*.slnx", "*.csproj"]
+    },
+    "rust-analyzer": {
+      "disabled": true
+    },
+    "rust-glancer": {
+      "command": "rust-glancer",
+      "args": ["lsp"],
+      "fileTypes": [".rs"],
+      "languageId": "rust",
+      "rootMarkers": ["Cargo.toml"]
+    }
+  }
+}
