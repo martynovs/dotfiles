@@ -12,6 +12,7 @@ from pathlib import Path
 
 TESTED_VERSION = "0.1.5"
 GIT_REFRESH = 5
+NO_GIT = ("", "", 0, 0, 0)
 
 
 def git(cwd, *args):
@@ -40,6 +41,7 @@ def git_status(cwd):
     if branch == "(detached)":
         branch = oid[:7]
     if branch:
+        icon = "⎇" if "/worktrees/" in git(cwd, "rev-parse", "--git-dir") else ""
         base = ["--cached"] if oid == "(initial)" else ["HEAD"]
         items = iter(git(cwd, "diff", "--numstat", "-z", *base, "--").split("\0"))
         for item in items:
@@ -50,7 +52,8 @@ def git_status(cwd):
             if len(fields) == 3 and not fields[2]:
                 next(items, None)  # Old and new paths of a rename/copy.
                 next(items, None)
-    return branch, changed, added, removed
+        return icon, branch, changed, added, removed
+    return NO_GIT
 
 
 def printable(text):
@@ -63,13 +66,13 @@ def install_footer(worker):
     stock_footer = InputArea._footer
     pending = None
     cwd = None
-    last = ("", 0, 0, 0)
+    last = NO_GIT
     refresh_at = 0.0
 
     def cached_git(path):
         nonlocal pending, cwd, last, refresh_at
         if path != cwd:
-            cwd, last, refresh_at = path, ("", 0, 0, 0), 0.0
+            cwd, last, refresh_at = path, NO_GIT, 0.0
         if pending is not None and pending[1].done():
             previous, result = pending
             pending = None
@@ -100,7 +103,7 @@ def install_footer(worker):
         path = os.fspath(area.host.cwd)
         home = str(Path.home())
         directory = printable("~" + path[len(home):] if path == home or path.startswith(home + os.sep) else path)
-        branch, changed, added, removed = cached_git(path)
+        icon, branch, changed, added, removed = cached_git(path)
         separator = [("class:dim", " | ")]
         clock = [("class:dim", datetime.now().strftime("%H:%M"))]
         width = area._width()
@@ -111,7 +114,7 @@ def install_footer(worker):
         for show_git in (True, False):
             repo = []
             if branch and show_git:
-                repo = separator + [(palette["ok"], "⎇"), ("class:dim", " " + fit(printable(branch), 24))]
+                repo = separator + [(palette["ok"], icon), ("class:dim", " " + fit(printable(branch), 24))]
                 if changed:
                     repo.append((palette["warn"], f" ~{changed}"))
                 if changed and (added or removed):

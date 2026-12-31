@@ -7,6 +7,7 @@ export default function (pi: ExtensionAPI) {
     if (ctx.mode !== "tui") return;
     ctx.ui.setStatus("clock", undefined);
     ctx.ui.setFooter((tui, theme, footerData) => {
+      let gitIcon = "";
       let changed = 0, added = 0, removed = 0;
       let disposed = false, refreshing = false;
       const controller = new AbortController();
@@ -16,11 +17,13 @@ export default function (pi: ExtensionAPI) {
         refreshing = true;
         try {
           const options = { cwd: ctx.cwd, timeout: 4000, signal: controller.signal };
-          const [status, diff] = await Promise.all([
+          const [status, diff, gitDir] = await Promise.all([
             pi.exec("git", ["status", "--porcelain", "--untracked-files=normal"], options),
             pi.exec("git", ["diff", "--numstat", "HEAD", "--"], options),
+            pi.exec("git", ["rev-parse", "--git-dir"], options),
           ]);
           if (disposed) return;
+          gitIcon = gitDir.stdout.includes("/worktrees/") ? "⎇" : "";
           changed = status.code === 0 ? status.stdout.trimEnd().split("\n").filter(Boolean).length : 0;
           added = 0;
           removed = 0;
@@ -75,7 +78,7 @@ export default function (pi: ExtensionAPI) {
           ];
           const branch = footerData.getGitBranch();
           if (branch) {
-            const git = [theme.fg("success", "⎇") + " " + theme.fg("muted", branch)];
+            const git = [theme.fg("success", gitIcon) + " " + theme.fg("muted", branch)];
             const lines = [
               added ? theme.fg("success", `+${added}`) : "",
               removed ? theme.fg("error", `-${removed}`) : "",

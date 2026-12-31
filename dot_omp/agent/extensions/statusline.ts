@@ -18,6 +18,8 @@ async function gitSummary(pi: ExtensionAPI, cwd: string) {
   const options = { cwd, timeout: 1_500 };
   const status = await pi.exec("git", ["--no-optional-locks", "status", "--porcelain=v1", "--branch", "-z"], options);
   if (status.code !== 0) return "";
+  const gitDir = await pi.exec("git", ["rev-parse", "--git-dir"], options);
+  const icon = gitDir.stdout.includes("/worktrees/") ? "⎇" : "";
   const rows = status.stdout.split("\0");
   const head = rows[0].slice(3);
   const initial = /^(?:No commits yet on |Initial commit on )/;
@@ -53,7 +55,7 @@ async function gitSummary(pi: ExtensionAPI, cwd: string) {
   }
   const lines = [added && color(green, `+${added}`), removed && color(red, `-${removed}`)].filter(Boolean).join(" ");
   const changes = [files, lines].filter(Boolean).join(color(muted, " : "));
-  return `${color(green, "⎇")} ${color(muted, clean(branch))}${changes ? ` ${changes}` : ""}`;
+  return `${color(green, icon)} ${color(muted, clean(branch))}${changes ? ` ${changes}` : ""}`;
 }
 
 export default function statusline(pi: ExtensionAPI) {

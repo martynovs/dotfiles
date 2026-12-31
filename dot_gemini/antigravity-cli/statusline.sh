@@ -5,7 +5,7 @@ PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
 # shellcheck disable=SC2016  # jq variables, not shell expansions
 JQ_HELPERS='
   def effort_from_parens:
-    (try capture("\\((?<p>[^()]*)\\)[^()]*$").p catch "")
+    (capture("\\((?<p>[^()]*)\\)[^()]*$").p // "")
     | ascii_downcase
     | if test("^(low|medium|high|xhigh|max)$") then . else "" end;
 
