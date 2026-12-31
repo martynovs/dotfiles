@@ -163,8 +163,9 @@ exclude = ["/*"] # deploy only the OMP files listed below
 "~/.omp/agent/config.yml/shared" = { source = "agent/config.yml", merge = "missing" }
 "~/.omp/agent/config.yml/statusline" = { source = "agent/statusline.yml", merge = true }
 "~/.omp/agent/lsp.json" = "agent/lsp.json"
- "~/.omp/agent/extensions/statusline.ts" = "agent/extensions/statusline.ts"
- "~/.omp/agent/themes/martynovs.json" = "agent/themes/martynovs.json"
+"~/.omp/agent/extensions/questions.ts" = "agent/extensions/questions.ts"
+"~/.omp/agent/extensions/statusline.ts" = "agent/extensions/statusline.ts"
+"~/.omp/agent/themes/martynovs.json" = "agent/themes/martynovs.json"
 
 [dotfile_groups.bin]
 root = "bin"
