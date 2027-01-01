@@ -1,3 +1,4 @@
 {
-  "prompt.submit_alternate": ["ctrl+enter"]
+  "prompt.submit_alternate": ["ctrl+enter"],
+  "view.review_artifact": []
 }
